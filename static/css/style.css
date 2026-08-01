@@ -1,0 +1,36 @@
+body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.max-w-75 {
+    max-width: 75%;
+}
+
+#chatBox {
+    background-color: #fcfcfc;
+}
+
+.msg-user {
+    justify-content: flex-end;
+}
+
+.msg-user .message-content {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.msg-bot .message-content {
+    background-color: #f1f3f5;
+    color: #212529;
+}
+
+.message-content {
+    border-radius: 15px;
+    padding: 12px 18px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.fs-7 {
+    font-size: 0.8rem;
+}

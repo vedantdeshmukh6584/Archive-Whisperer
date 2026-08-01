@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise QA Terminal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #070913;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-focus-border: rgba(255, 255, 255, 0.25);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1; /* Increased contrast (light gray) instead of dark gray #8b949e */
+            --accent-pink: #ec4899;
+            --accent-blue: #06b6d4;
+            --gradient-primary: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
+            --gradient-button: linear-gradient(90deg, #ec4899, #8b5cf6);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* High contrast overrides for Bootstrap text-muted and placeholders */
+        .text-muted {
+            color: #cbd5e1 !important;
+        }
+
+        .input-wrapper input::placeholder {
+            color: rgba(255, 255, 255, 0.45) !important;
+        }
+
+        /* Ambient animated blobs in background */
+        .background-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, #ec4899 0%, rgba(139, 92, 246, 0.2) 70%);
+            top: -10%;
+            left: -10%;
+            animation-duration: 25s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #06b6d4 0%, rgba(6, 182, 212, 0.1) 70%);
+            bottom: -15%;
+            right: -10%;
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #8b5cf6 0%, rgba(236, 72, 153, 0.1) 70%);
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 22s;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translate(80px, 50px) scale(1.1) rotate(180deg);
+            }
+            100% {
+                transform: translate(-40px, -80px) scale(0.9) rotate(360deg);
+            }
+        }
+
+        .blur-overlay {
+            filter: blur(12px);
+            pointer-events: none;
+            opacity: 0.3;
+            transition: all 0.5s ease;
+        }
+
+        /* Glassmorphic Login/Signup Card */
+        .auth-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            animation: cardAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tab Pills styling */
+        .nav-pills .nav-link {
+            color: var(--text-muted);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            margin: 0 4px;
+        }
+
+        .nav-pills .nav-link.active {
+            background: var(--gradient-button);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(255, 59, 105, 0.2);
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--glass-border);
+        }
+
+        /* Form Inputs */
+        .form-group-custom {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group-custom label {
+            display: block;
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            margin-left: 0.25rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i.input-icon {
+            position: absolute;
+            left: 1rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.75rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-wrapper input:focus {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--glass-focus-border);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.03), 
+                        0 0 15px rgba(0, 242, 254, 0.1);
+        }
+
+        .input-wrapper input:focus + i.input-icon {
+            color: var(--accent-blue);
+        }
+
+        /* Submits Buttons */
+        .btn-premium {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(121, 40, 202, 0.3);
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 59, 105, 0.4), 
+                        0 0 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        .btn-premium:active {
+            transform: translateY(1px);
+        }
+
+        /* Main Workspace App Console Container */
+        .main-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Profile Button */
+        .profile-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .profile-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--glass-focus-border);
+            transform: translateY(-1px);
+        }
+
+        /* File Upload Area */
+        .upload-zone {
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.02);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.05);
+        }
+
+        .upload-zone i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        /* Config Sidebar Buttons */
+        .btn-3d {
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+        .btn-3d-primary {
+            background: var(--gradient-primary);
+            box-shadow: 0 4px 15px rgba(255, 59, 105, 0.25);
+        }
+
+        .btn-3d-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 59, 105, 0.35);
+        }
+
+        .btn-3d-primary:active {
+            transform: translateY(1px);
+        }
+
+        /* Chat Viewport Area */
+        .chat-viewport {
+            height: 480px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.4);
+            padding: 24px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Chat Scrollbar Styling */
+        .chat-viewport::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-viewport::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-viewport::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+        .chat-viewport::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .chat-row {
+            display: flex;
+            margin-bottom: 20px;
+            animation: bubbleAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes bubbleAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-row-user {
+            justify-content: flex-end;
+        }
+
+        .chat-row-bot {
+            justify-content: flex-start;
+        }
+
+        .chat-bubble {
+            max-width: 75%;
+            padding: 14px 20px;
+            border-radius: 18px;
+            font-size: 1.02rem;
+            font-weight: 500;
+            line-height: 1.6;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .chat-row-user .chat-bubble {
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .chat-row-bot .chat-bubble {
+            background: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Message input bottom bar */
+        .chat-input-bar {
+            background: rgba(0, 0, 0, 0.15);
+            border-top: 1px solid var(--glass-border);
+            padding: 1.25rem 2rem;
+        }
+
+        .chat-input-bar input {
+            background: rgba(255, 255, 255, 0.02) !important;
+            border: 1px solid var(--glass-border) !important;
+            color: white !important;
+            border-radius: 12px 0 0 12px !important;
+            padding: 0.8rem 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .chat-input-bar input:focus {
+            box-shadow: none !important;
+            border-color: var(--glass-focus-border) !important;
+            background: rgba(255, 255, 255, 0.04) !important;
+        }
+
+        .chat-input-bar .btn-send {
+            border-radius: 0 12px 12px 0 !important;
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            padding: 0 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .chat-input-bar .btn-send:hover {
+            box-shadow: 0 0 15px rgba(255, 59, 105, 0.3);
+        }
+    </style>
+</head>
+
+<body class="d-flex align-items-center py-4">
+
+    <!-- Ambient glowing backgrounds -->
+    <div class="background-glow">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Auth Protection Layout -->
+    <div id="auth-overlay" class="container position-absolute top-50 start-50 translate-middle"
+        style="max-width: 440px; z-index: 9999;">
+        <div class="auth-card p-4">
+            
+            <div class="text-center mb-4">
+                <h2 class="fw-bold mb-1" style="background: linear-gradient(120deg, #fff 40%, #bbb); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Security Vault</h2>
+                <p class="small text-muted mb-0">Select authentication type below</p>
+            </div>
+
+            <ul class="nav nav-pills nav-justified mb-4" id="pills-tab" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active fw-bold" id="tab-login" data-bs-toggle="pill"
+                        data-bs-target="#panel-login">Sign In</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" id="tab-signup" data-bs-toggle="pill"
+                        data-bs-target="#panel-signup">Sign Up</button>
+                </li>
+            </ul>
+
+            <div class="tab-content text-light">
+                <!-- Login -->
+                <div class="tab-pane fade show active" id="panel-login">
+                    <form id="form-login">
+                        <div class="form-group-custom">
+                            <label>Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                                <input type="email" id="login-email" placeholder="name@example.com" required autocomplete="username">
+                            </div>
+                        </div>
+                        <div class="form-group-custom mb-4">
+                            <label>Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-premium">Authenticate Console</button>
+                    </form>
+                </div>
+                <!-- Signup -->
+                <div class="tab-pane fade" id="panel-signup">
+                    <form id="form-signup">
+                        <div class="form-group-custom">
+                            <label>User Handle</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-circle-user input-icon"></i>
+                                <input type="text" id="sign-user" placeholder="alex_dev" required>
+                            </div>
+                        </div>
+                        <div class="form-group-custom">
+                            <label>Target Email</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                                <input type="email" id="sign-email" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group-custom mb-4">
+                            <label>Secret Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="sign-password" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-premium" style="background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25);">Register Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Protected Main Workspace App Console -->
+    <div id="main-app" class="container blur-overlay" style="max-width: 1140px;">
+        <div class="main-card row g-0">
+
+            <!-- Left Config Sidebar -->
+            <div class="col-md-4 p-4 border-end border-secondary border-opacity-10 d-flex flex-column justify-content-between" style="background: rgba(0, 0, 0, 0.1);">
+                <div>
+                    <h5 class="mb-4 fw-bold"><i class="fa-solid fa-folder me-2 text-info"></i>Storage Drive</h5>
+                    <form id="upload-form">
+                        <div class="upload-zone mb-3" onclick="document.getElementById('file-input').click()">
+                            <input type="file" id="file-input" style="display:none;" multiple>
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p class="small mb-0 text-light fw-medium">Upload PDF / TXT / DOCX / EXCEL</p>
+                            <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Drag & drop or click</small>
+                        </div>
+                        <div id="file-info" class="text-info small mb-3 text-center font-monospace"></div>
+                        <button type="submit" class="btn-3d btn-3d-primary w-100">Index Source</button>
+                    </form>
+                </div>
+
+                <!-- Creators Info Component Panel Inside Sidebar Base -->
+                <div class="mt-4 p-3 rounded-4 text-center border border-secondary border-opacity-10 bg-black bg-opacity-40"
+                    style="box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);">
+                    <small class="d-block mb-2 text-uppercase font-monospace"
+                        style="font-size: 0.7rem; letter-spacing: 1px; color: var(--text-muted);">
+                        <i class="fa-solid fa-code text-primary me-1"></i> Developed By
+                    </small>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <div class="px-2 px-sm-3 py-1 rounded-pill bg-dark border border-secondary border-opacity-20 shadow-sm">
+                            <span class="fw-bold text-light" style="font-size: 0.75rem;">Vijay</span>
+                        </div>
+                        <div class="px-2 px-sm-3 py-1 rounded-pill bg-dark border border-secondary border-opacity-20 shadow-sm">
+                            <span class="fw-bold text-light" style="font-size: 0.75rem;">Vedant</span>
+                        </div>
+                        <div class="px-2 px-sm-3 py-1 rounded-pill bg-dark border border-secondary border-opacity-20 shadow-sm">
+                            <span class="fw-bold text-light" style="font-size: 0.75rem;">Mayur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ChatGPT Main Chat Console Workspace -->
+            <div class="col-md-8 d-flex flex-column">
+                <div class="p-3 bg-black bg-opacity-20 border-bottom border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-0 fw-bold brand-title" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Workspace Instance</h4>
+                    </div>
+
+                    <!-- Dynamic ChatGPT Profile Dropdown Component -->
+                    <div class="dropdown">
+                        <button class="profile-btn dropdown-toggle d-flex align-items-center" type="button"
+                            data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-circle-user fa-lg me-2"></i>
+                            <span id="profile-name-span">Profile</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow-lg border-secondary mt-2">
+                            <li class="px-3 py-2 border-bottom border-secondary">
+                                <div class="fw-bold text-light" id="dropdown-username">Shivraj Dhone</div>
+                                <small class="text-muted" id="dropdown-email">user@domain.com</small>
+                            </li>
+                            <li><a class="dropdown-item text-danger mt-1" href="/logout"><i
+                                        class="fa-solid fa-right-from-bracket me-2"></i>Disconnect Session</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-4 flex-grow-1">
+                    <div class="chat-viewport" id="chat-stream">
+                        <div class="chat-row chat-row-bot">
+                            <div class="chat-bubble">Session standard validated. Please upload any local file asset to
+                                query records instantly!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-bar">
+                    <form id="chat-form">
+                        <div class="input-group">
+                            <input type="text" id="user-question"
+                                class="form-control"
+                                placeholder="Ask dynamic metrics from your file..." autocomplete="off">
+                            <button class="btn btn-send" type="submit"><i
+                                    class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check Profile State upon mounting
+        async function checkAuthState() {
+            const res = await fetch('/get_profile');
+            const data = await res.json();
+            if (data.logged_in) {
+                document.getElementById('auth-overlay').classList.add('d-none');
+                document.getElementById('main-app').classList.remove('blur-overlay');
+                document.getElementById('profile-name-span').innerText = data.user.username;
+                document.getElementById('dropdown-username').innerText = data.user.username;
+                document.getElementById('dropdown-email').innerText = data.user.email;
+            }
+        }
+        window.onload = checkAuthState;
+
+        // Sign Up Handle Action
+        document.getElementById('form-signup').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const res = await fetch('/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: document.getElementById('sign-user').value,
+                    email: document.getElementById('sign-email').value,
+                    password: document.getElementById('sign-password').value
+                })
+            });
+            const data = await res.json();
+            alert(data.message || data.error);
+            if (!data.error) location.reload();
+        });
+
+        // Sign In Handle Action
+        document.getElementById('form-login').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const res = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: document.getElementById('login-email').value,
+                    password: document.getElementById('login-password').value
+                })
+            });
+            const data = await res.json();
+            if (data.error) {
+                alert(data.error);
+            } else {
+                location.reload();
+            }
+        });
+
+        // File Selection Metadata UI Update
+        const fileInput = document.getElementById('file-input');
+        const fileInfo = document.getElementById('file-info');
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                const names = Array.from(fileInput.files).map(f => f.name).join(', ');
+                fileInfo.innerText = `${fileInput.files.length} file(s) selected: ${names}`;
+            }
+        });
+
+        // Document Process Routing
+        document.getElementById('upload-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (fileInput.files.length === 0) return alert('Select file(s)!');
+            const formData = new FormData();
+            for (let i = 0; i < fileInput.files.length; i++) {
+                formData.append('file', fileInput.files[i]);
+            }
+            fileInfo.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+
+            const res = await fetch('/upload', { method: 'POST', body: formData });
+            const data = await res.json();
+            fileInfo.innerText = data.message || data.error;
+        });
+
+        // Chat Form Routine Trigger
+        document.getElementById('chat-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const qInput = document.getElementById('user-question');
+            const q = qInput.value.trim();
+            if (!q) return;
+
+            appendMsg('user', q);
+            qInput.value = '';
+
+            const res = await fetch('/ask', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: q })
+            });
+            const data = await res.json();
+            appendMsg('bot', data.answer || data.error);
+        });
+
+        function appendMsg(sender, text) {
+            const stream = document.getElementById('chat-stream');
+            const row = document.createElement('div');
+            row.className = `chat-row chat-row-${sender}`;
+            row.innerHTML = `<div class="chat-bubble">${text.replace(/\n/g, '<br>')}</div>`;
+            stream.appendChild(row);
+            stream.scrollTop = stream.scrollHeight;
+        }
+    </script>
+</body>
+
+</html>
