@@ -4,3 +4,4 @@ __pycache__/
 instance/
 database.db
 uploads/
+.env

@@ -1,0 +1,9 @@
+Archive Whisperer AI Edition
+Version: 2.0-AI
+Release Date: August 2026
+Features:
+- RAG (Retrieval-Augmented Generation) using Google Gemini
+- Client-side Gemini API key input for privacy
+- Automatic sources and citations in response text
+- Fallback local search when API key is missing
+- Premium glassmorphism dark theme UI
