@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Archive Whisperer - Document Intelligence</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link
@@ -43,6 +43,8 @@
             height: 100%;
             margin: 0;
             padding: 0;
+            overflow: hidden;
+            /* Prevent body scroll, handle scroll internally */
         }
 
         body {
@@ -52,9 +54,7 @@
                 radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
                 radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
             background-attachment: fixed;
-            min-height: 100vh;
             color: var(--text-main);
-            overflow-x: hidden;
             position: relative;
         }
 
@@ -69,6 +69,26 @@
             color: var(--text-muted) !important;
         }
 
+        /* Custom Scrollbar for all scrollable elements */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.6);
+        }
+
         /* Auth Card */
         .auth-card {
             background: rgba(26, 40, 71, 0.95);
@@ -78,6 +98,12 @@
             border-radius: 18px;
             box-shadow: var(--shadow-lg);
             animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            max-width: 380px;
+            width: 90%;
+            padding: 3rem 2rem;
+            max-height: 90vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         @keyframes slideUp {
@@ -132,7 +158,6 @@
             font-size: 0.9rem;
             transition: all 0.3s ease;
             flex: 1;
-            letter-spacing: 0.3px;
         }
 
         .nav-pills .nav-link:hover:not(.active) {
@@ -153,7 +178,6 @@
 
         .form-group-custom label {
             display: block;
-            color: var(--text-main);
             font-size: 0.8rem;
             font-weight: 700;
             margin-bottom: 0.65rem;
@@ -215,7 +239,6 @@
             overflow: hidden;
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
-            letter-spacing: 0.4px;
         }
 
         .btn-premium::before {
@@ -238,10 +261,6 @@
             left: 100%;
         }
 
-        .btn-premium:active {
-            transform: translateY(0);
-        }
-
         .btn-premium:disabled {
             opacity: 0.6;
             cursor: not-allowed;
@@ -258,6 +277,8 @@
             overflow: hidden;
             display: flex;
             height: calc(100vh - 40px);
+            width: 100%;
+            max-width: 1400px;
             animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
@@ -271,6 +292,7 @@
             flex-direction: column;
             gap: 2rem;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .sidebar-section {
@@ -282,7 +304,6 @@
         .section-title {
             font-size: 1rem;
             font-weight: 700;
-            letter-spacing: 0.3px;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -305,25 +326,11 @@
             transition: all 0.3s ease;
             cursor: pointer;
             position: relative;
-            overflow: hidden;
-        }
-
-        .upload-zone::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, transparent 100%);
-            transition: opacity 0.3s ease;
-            opacity: 0;
         }
 
         .upload-zone:hover {
             border-color: var(--accent-primary);
             background: rgba(59, 130, 246, 0.05);
-        }
-
-        .upload-zone:hover::before {
-            opacity: 1;
         }
 
         .upload-zone i {
@@ -336,9 +343,9 @@
         }
 
         .upload-zone p {
-            margin: 0.5rem 0 0 0;
             font-weight: 600;
             color: var(--text-secondary);
+            margin: 0.5rem 0 0 0;
         }
 
         .upload-zone small {
@@ -360,14 +367,7 @@
             border-color: var(--glass-hover);
         }
 
-        .config-card h6 {
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            letter-spacing: 0.3px;
-        }
-
-        /* Button Styles */
+        /* Generic Action Button */
         .btn-action {
             width: 100%;
             padding: 0.9rem;
@@ -387,12 +387,14 @@
             box-shadow: 0 6px 16px rgba(6, 182, 212, 0.3);
         }
 
-        /* Main Chat Area */
+        /* Chat Panel */
         .chat-panel {
             flex: 1;
             display: flex;
             flex-direction: column;
             background: linear-gradient(135deg, rgba(26, 40, 71, 0.4) 0%, rgba(35, 46, 72, 0.2) 100%);
+            min-width: 0;
+            /* Ensures child elements don't stretch layout */
         }
 
         .chat-header {
@@ -424,7 +426,6 @@
             cursor: pointer;
             font-weight: 600;
             font-size: 0.85rem;
-            transition: all 0.3s ease;
         }
 
         .profile-btn:hover {
@@ -440,23 +441,8 @@
             display: flex;
             flex-direction: column;
             gap: 1rem;
-        }
-
-        .chat-messages::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .chat-messages::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .chat-messages::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-        }
-
-        .chat-messages::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.15);
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
         }
 
         .message {
@@ -485,13 +471,24 @@
         }
 
         .message-content {
-            max-width: 70%;
+            max-width: 75%;
             padding: 1rem 1.3rem;
             border-radius: 14px;
             line-height: 1.6;
             word-wrap: break-word;
             font-size: 0.95rem;
             box-shadow: var(--shadow-sm);
+        }
+        
+        /* Removes the default extra bottom margin added by Markdown <p> tags */
+        .message-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .message.user .message-content { background: var(--gradient-primary); color: white; border-bottom-right-radius: 3px; }
+        .message.bot .message-content {
+            background: rgba(255, 255, 255, 0.06); color: var(--text-main);
+            border-bottom-left-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .message.user .message-content {
@@ -505,14 +502,6 @@
             color: var(--text-main);
             border-bottom-left-radius: 3px;
             border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .message-content p {
-            margin: 0.3rem 0;
-        }
-
-        .message-content p:last-child {
-            margin-bottom: 0;
         }
 
         .message-content code {
@@ -531,13 +520,6 @@
             padding: 1rem;
             margin: 0.75rem 0;
             overflow-x: auto;
-        }
-
-        .message-content pre code {
-            background: none;
-            color: #e2e8f0;
-            padding: 0;
-            border-radius: 0;
         }
 
         /* Loading Indicator */
@@ -579,6 +561,7 @@
             padding: 1.5rem 2rem;
             border-top: 1px solid var(--glass-border);
             background: rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
         }
 
         .input-group-custom {
@@ -593,14 +576,10 @@
             border: 1px solid var(--glass-border);
             border-radius: 10px;
             color: var(--text-main);
-            font-size: 0.95rem;
-            font-family: 'Inter', sans-serif;
             outline: none;
-            transition: all 0.3s ease;
         }
 
         .input-group-custom input:focus {
-            background: rgba(255, 255, 255, 0.06);
             border-color: var(--accent-primary);
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
         }
@@ -611,10 +590,8 @@
             border: none;
             border-radius: 10px;
             color: white;
-            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
         }
 
         .btn-send:hover {
@@ -622,81 +599,115 @@
             box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
         }
 
-        .btn-send:active {
-            transform: translateY(0);
+        /* Form Utilities */
+        select.form-select,
+        .form-check-input {
+            background-color: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid var(--glass-border) !important;
+            color: var(--text-main) !important;
         }
 
-        /* Responsive */
+        select.form-select:focus,
+        .form-check-input:focus {
+            border-color: var(--accent-primary) !important;
+            box-shadow: none !important;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--accent-primary) !important;
+            border-color: var(--accent-primary) !important;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN SYSTEM
+           ========================================= */
         @media (max-width: 768px) {
+            #main-app {
+                padding: 10px !important;
+            }
+
             .main-app-container {
                 flex-direction: column;
-                height: auto;
+                height: calc(100vh - 20px);
             }
 
             .sidebar-panel {
-                flex: 1;
+                flex: none;
+                height: auto;
+                max-height: 35vh;
                 border-right: none;
                 border-bottom: 1px solid var(--glass-border);
-                max-height: 50vh;
+                padding: 1.25rem;
             }
 
             .chat-panel {
                 flex: 1;
+                overflow: hidden;
+            }
+
+            .chat-header,
+            .chat-input-area {
+                padding: 1rem 1.25rem;
             }
 
             .chat-messages {
-                padding: 1rem;
+                padding: 1.25rem 1rem;
             }
 
             .message-content {
                 max-width: 85%;
             }
+        }
+
+        @media (max-width: 480px) {
+            #main-app {
+                padding: 0 !important;
+            }
+
+            .main-app-container {
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
 
             .auth-card {
-                max-width: 90%;
+                padding: 2rem 1.25rem;
             }
-        }
 
-        /* Select/Dropdown Styling */
-        select.form-select {
-            color: var(--text-muted) !important;
-            background-color: rgba(255, 255, 255, 0.03) !important ;
-            border: 1px solid var(--glass-border) !important;
-            border-radius: 10px !important;
-            padding: 0.75rem 1rem !important;
-            transition: all 0.3s ease !important;
-        }
+            .sidebar-panel {
+                padding: 1rem;
+                max-height: 40vh;
+            }
 
-        select.form-select:focus {
-            border-color: var(--accent-primary) !important;
-            background-color: rgba(255, 255, 255, 0.06) !important;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12) !important;
-        }
+            .upload-zone {
+                padding: 1.5rem 1rem;
+            }
 
-        /* Checkbox / Switch */
-        .form-check-input {
-            background-color: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border);
-            width: 1.25rem;
-            height: 1.25rem;
-            cursor: pointer;
-        }
+            .chat-header h4 {
+                font-size: 1.1rem;
+            }
 
-        .form-check-input:checked {
-            background-color: var(--accent-primary);
-            border-color: var(--accent-primary);
-        }
+            .chat-messages {
+                padding: 1rem 0.75rem;
+            }
 
-        .form-check-input:focus {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-        }
+            .message-content {
+                max-width: 92%;
+                padding: 0.85rem 1rem;
+                font-size: 0.9rem;
+            }
 
-        .form-check-label {
-            color: var(--text-secondary);
-            font-weight: 500;
-            cursor: pointer;
-            user-select: none;
+            .chat-input-area {
+                padding: 1rem;
+            }
+
+            .btn-send {
+                padding: 0.8rem 1.2rem;
+            }
+
+            .profile-btn span {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -706,7 +717,7 @@
     <!-- Auth Overlay -->
     <div id="auth-overlay" class="d-flex align-items-center justify-content-center"
         style="position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 40, 71, 0.9) 100%); opacity: 1; visibility: visible; transition: opacity 0.5s ease, visibility 0.5s ease;">
-        <div class="auth-card" style="max-width: 380px; width: 90%; padding: 3rem 2rem;">
+        <div class="auth-card">
             <div class="auth-header">
                 <h2><i class="fa-solid fa-vault me-2"></i>Archive Whisperer</h2>
                 <p>Intelligent Document Analysis</p>
@@ -783,7 +794,7 @@
     <!-- Main App -->
     <div id="main-app" class="d-flex align-items-center justify-content-center p-3"
         style="position: fixed; inset: 0; z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.5s ease, visibility 0.5s ease;">
-        <div class="main-app-container" style="max-width: 1400px; width: 100%;">
+        <div class="main-app-container">
             <!-- Sidebar -->
             <div class="sidebar-panel">
                 <!-- File Upload Section -->
@@ -793,7 +804,7 @@
                         Upload Documents
                     </h5>
                     <form id="upload-form">
-                        <div class="upload-zone" onclick="document.getElementById('file-input').click(); return false;">
+                        <div class="upload-zone" onclick="document.getElementById('file-input').click();">
                             <input type="file" id="file-input" style="display: none;" multiple
                                 accept=".pdf,.txt,.docx,.xlsx,.xls">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -831,7 +842,9 @@
                                 <label for="ai-api-key" class="form-label" style="font-size: 0.75rem; opacity: 0.8;">API
                                     Key</label>
                                 <div class="input-group input-group-sm">
-                                    <input type="password" class="form-control" id="ai-api-key" style=" color: var(--text-muted) !important;background-color: rgba(255, 255, 255, 0.03) !important ; border: none; outline:none; box-shadow: none;" placeholder="Enter your API key...">
+                                    <input type="password" class="form-control" id="ai-api-key"
+                                        style=" color: var(--text-muted) !important;background-color: rgba(255, 255, 255, 0.03) !important ; border: none; outline:none; box-shadow: none;"
+                                        placeholder="Enter your API key...">
                                     <button class="btn btn-outline-secondary" type="button" id="toggle-api-key">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>
@@ -850,7 +863,8 @@
                         <i class="fa-solid fa-code"></i>
                         Developed By
                     </h5>
-                    <div style="display: flex; flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <div
+                        style="display: flex; flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 0.5rem;">
                         <span class="badge bg-secondary bg-opacity-50">Vijay</span>
                         <span class="badge bg-secondary bg-opacity-50">Vedant</span>
                         <span class="badge bg-secondary bg-opacity-50">Mayur</span>

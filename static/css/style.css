@@ -79,10 +79,10 @@ h6 {
     transform: translateY(-2px);
 }
 
-/* Scrollbar Styling */
+/* Unified Scrollbar Styling */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -90,13 +90,13 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
     transition: background 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.3);
 }
 
 /* Dropdown Menu */
@@ -153,7 +153,7 @@ h6 {
     color: #3b82f6 !important;
 }
 
-/* Focus Styles for Accessibility */
+/* Focus Styles */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -174,7 +174,7 @@ textarea:focus-visible {
     border-width: 0.2em;
 }
 
-/* Responsive Adjustments */
+/* Responsive Typography Adjustments */
 @media (max-width: 1024px) {
     body {
         font-size: 0.95rem;
@@ -214,8 +214,7 @@ textarea:focus-visible {
     }
 }
 
-/* --- Select / Option visibility fixes --- */
-/* Ensure select and its native options use visible foreground color */
+/* Option visibility fixes */
 .form-select,
 .form-select * {
     color: var(--text-main);
@@ -223,23 +222,21 @@ textarea:focus-visible {
 
 .form-select option {
     color: var(--text-main);
-    background-color: rgba(255, 255, 255, 0.03) !important;
+    background-color: rgba(26, 40, 71, 0.95) !important;
 }
 
-/* When an option is selected, keep contrast high */
 .form-select option:checked,
 .form-select option[selected] {
     color: #ffffff !important;
     background-color: var(--accent-primary) !important;
 }
 
-/* Fallback for native-rendered dropdowns where option styling is limited */
 select.form-select::-ms-value {
     color: var(--text-main) !important;
 }
 
-#ai-api-key{
-    color: var(--text-muted) !important;
+#ai-api-key {
+    color: var(--text-main) !important;
     background-color: rgba(255, 255, 255, 0.03) !important;
     border: none !important;
     outline: none !important;
