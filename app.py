@@ -16,7 +16,7 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = 'smart_secure_vault_secret_key_2026'
 
-# Configurations
+
 UPLOAD_FOLDER = 'uploads'
 DATABASE = 'database.db'
 ALLOWED_EXTENSIONS = {'pdf', 'txt', 'docx', 'xlsx', 'xls'}
@@ -28,7 +28,7 @@ if not os.path.exists(UPLOAD_FOLDER):
 def init_db():
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
-    # Users Table for Auth
+    
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,7 +37,7 @@ def init_db():
             password TEXT
         )
     ''')
-    # Document Table with User Isolation Mapping
+   
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS document_chunks (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -47,7 +47,7 @@ def init_db():
         )
     ''')
     
-    # Check if user_id column is missing in document_chunks (for backwards compatibility/migration)
+   
     cursor.execute("PRAGMA table_info(document_chunks)")
     columns = [col[1] for col in cursor.fetchall()]
     if 'user_id' not in columns:
@@ -94,7 +94,7 @@ def extract_text(filepath, ext):
 def chunk_and_store(text, filename, user_id, clear_existing=True):
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
-    # Only clean the database chunks belonging to the current logged-in user
+    
     if clear_existing:
         cursor.execute("DELETE FROM document_chunks WHERE user_id = ?", (user_id,))
     
@@ -117,7 +117,7 @@ def chunk_and_store(text, filename, user_id, clear_existing=True):
     conn.commit()
     conn.close()
 
-# --- Auth APIs ---
+
 
 @app.route('/signup', methods=['POST'])
 def signup():
@@ -180,7 +180,7 @@ def get_profile():
         })
     return jsonify({'logged_in': False})
 
-# --- Main Workspace Core Routing ---
+
 
 @app.route('/')
 def index():
@@ -198,7 +198,7 @@ def upload_file():
     if not files or files[0].filename == '':
         return jsonify({'error': 'No selected file'}), 400
         
-    # Clear the database for this user once before uploading all the files
+    
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
     cursor.execute("DELETE FROM document_chunks WHERE user_id = ?", (session['user_id'],))
@@ -218,7 +218,7 @@ def upload_file():
             extracted_text = extract_text(filepath, ext)
             
             if extracted_text.strip():
-                # We already cleared existing, so clear_existing=False
+                
                 chunk_and_store(extracted_text, filename, session['user_id'], clear_existing=False)
                 processed_filenames.append(filename)
             else:
@@ -237,7 +237,7 @@ def upload_file():
     return jsonify({'message': msg})
 
 def rank_chunks(query, chunks, top_n=15):
-    # Tokenize a string into lowercase words
+    
     def tokenize(text):
         return re.findall(r'\w+', text.lower())
     
@@ -246,7 +246,7 @@ def rank_chunks(query, chunks, top_n=15):
         return chunks[:top_n]
         
     scored_chunks = []
-    # Count document frequencies (DF) for query words across all chunks
+    
     df = {}
     for word in query_words:
         df[word] = sum(1 for chunk in chunks if word in tokenize(chunk[0]))
@@ -255,7 +255,7 @@ def rank_chunks(query, chunks, top_n=15):
     
     for chunk in chunks:
         content = chunk[0]
-        # Calculate simple TF-IDF score
+        
         words_in_chunk = tokenize(content)
         score = 0.0
         for word in query_words:
@@ -265,7 +265,7 @@ def rank_chunks(query, chunks, top_n=15):
                 score += tf * idf
         scored_chunks.append((chunk, score))
         
-    # Sort by score descending
+   
     scored_chunks.sort(key=lambda x: x[1], reverse=True)
     return [item[0] for item in scored_chunks[:top_n]]
 
@@ -303,7 +303,7 @@ def ask_question():
         
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
-    # Retrieve content and filename from the current logged-in user's documents
+    
     cursor.execute("SELECT content, filename FROM document_chunks WHERE user_id = ?", (session['user_id'],))
     chunks = cursor.fetchall()
     conn.close()

@@ -1,0 +1,57 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 965 360" width="965" height="360" id="m552137__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-note .m-shape{fill:var(--m-note-fill);stroke:var(--m-note-stroke);stroke-width:1px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-heading{font-size:14px;font-weight:600}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m552137__root{--m-text:#1f1f1f;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-note-fill:#fef9e7;--m-note-stroke:#f39c12;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#m552137__root.dark{--m-text:#e3e3e3;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-note-fill:#69550d;--m-note-stroke:#f39c12;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#m552137__root .outer-box{fill:var(--m-text);stroke:var(--m-node-stroke);stroke-width:1.75px;fill-opacity:0.06}#m552137__root .header-text{fill:var(--m-text);font-size:14px;font-weight:600;white-space:pre}#m552137__root .arrow-line,#m552137__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#m552137__root .annotation-text{fill:var(--m-text);font-size:12px;font-weight:500;white-space:pre}</style>
+  <style data-mercat-style="diagram">#m552137__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <defs>
+      <marker id="m552137__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node shape outer cluster" id="m552137__node__n0" data-role="step">
+      <rect x="15" y="15" width="178.5" height="110" class="m-shape outer-box"/>
+      <text x="100" y="59" class="m-label t-heading header-text" text-anchor="middle">Web Frontend</text>
+      <text x="100" y="81" class="m-label t-heading header-text" text-anchor="middle">(index.html)</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m552137__node__n1" data-role="step">
+      <rect x="406" y="15" width="212.5" height="110" class="m-shape outer-box"/>
+      <text x="508" y="59" class="m-label t-heading header-text" text-anchor="middle">Flask Web Server</text>
+      <text x="508" y="81" class="m-label t-heading header-text" text-anchor="middle">(app.py)</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m552137__node__n2" data-role="step">
+      <rect x="74.5" y="235" width="229.5" height="110" class="m-shape outer-box"/>
+      <text x="185" y="279" class="m-label t-heading header-text" text-anchor="middle">File Parser Engine</text>
+      <text x="185" y="301" class="m-label t-heading header-text" text-anchor="middle">PyPDF2 / docx / pandas</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m552137__node__n3" data-role="step">
+      <rect x="397.5" y="235" width="229.5" height="110" class="m-shape outer-box"/>
+      <text x="508" y="279" class="m-label t-heading header-text" text-anchor="middle">SQLite Database</text>
+      <text x="508" y="301" class="m-label t-heading header-text" text-anchor="middle">(users, doc_chunks)</text>
+    </g>
+    <g class="m-node shape outer cluster" id="m552137__node__n4" data-role="step">
+      <rect x="720.5" y="235" width="229.5" height="110" class="m-shape outer-box"/>
+      <text x="831" y="279" class="m-label t-heading header-text" text-anchor="middle">Google Gemini API</text>
+      <text x="831" y="301" class="m-label t-heading header-text" text-anchor="middle">(google-genai SDK)</text>
+    </g>
+    <g class="m-edge" id="m552137__edge__n0__n1__0" data-role="connector">
+      <line x1="194.85" y1="70" x2="404.65" y2="70" class="m-path arrow-line" marker-start="url(#m552137__mk-arrow)" marker-end="url(#m552137__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m552137__edge__pt__pt__0" data-role="connector">
+      <line x1="189.25" y1="158" x2="835.25" y2="158" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m552137__edge__pt__n2__0" data-role="connector">
+      <line x1="189.25" y1="158" x2="189.25" y2="233.65" class="m-path arrow-line" marker-end="url(#m552137__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m552137__edge__n1__n3__0" data-role="connector">
+      <line x1="512.25" y1="125" x2="512.25" y2="233.65" class="m-path arrow-line" marker-end="url(#m552137__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m552137__edge__pt__n4__0" data-role="connector">
+      <line x1="835.25" y1="158" x2="835.25" y2="233.65" class="m-path arrow-line" marker-end="url(#m552137__mk-arrow)"/>
+    </g>
+    <g class="m-node m-note" id="m552137__note__a0" data-role="annotation">
+      <text x="253" y="26" class="m-label t-label annotation-text" text-anchor="start">HTTP / JSON</text>
+    </g>
+  </g>
+</svg>
